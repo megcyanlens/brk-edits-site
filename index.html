@@ -111,6 +111,7 @@
   .tabs a[aria-selected="true"] { color: var(--chalk); border-bottom-color: var(--spark); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .panel { display: grid; gap: 22px; }
   .panel[hidden] { display: none; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .sheet-form header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
   .sheet-form header b { font: 900 24px/1 var(--display); text-transform: uppercase; }
   #inq-form { display: grid; gap: 22px; padding: 24px 22px 26px; }
@@ -344,9 +345,10 @@
         </div>
 
         <div class="field-set"><label for="inq-msg" id="inq-msg-label">Tell us about it <span class="req">*</span></label><textarea id="inq-msg" name="message" required maxlength="4000" placeholder="What's the project, who is it for, and anything we should see (links, colours, existing badge)?"></textarea></div>
+        <div class="trap" aria-hidden="true"><label for="inq-website">Website</label><input type="text" id="inq-website" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="inq-err" role="alert" hidden></p>
         <div class="submit-row">
-          <small id="inq-hint">Sending again replaces your last inquiry of this type.</small>
+          <small id="inq-hint">We'll reply to the email address you give.</small>
           <button type="submit" class="btn solid" id="inq-send">Send inquiry &rarr;</button>
         </div>
       </form>
@@ -483,14 +485,14 @@
   window.addEventListener("hashchange", route);
   route();
 
-  // Saving needs a signed-in viewer inside Claude; everyone else gets a copy-and-DM fallback.
-  if (window.claude?.use) {
+  // On the website, inquiries go to /api/inquiry. Inside Claude they save to the artifact's
+  // database when the viewer may write; otherwise the form ends in a copy-and-DM message.
+  const inClaude = !!window.claude?.use;
+  if (inClaude) {
     Promise.all([claude.use("db"), claude.use("user")]).then(([d, u]) => {
       db = d; user = u;
       if (!db || !user) fallbackMode();
     }).catch(fallbackMode);
-  } else {
-    fallbackMode();
   }
   function fallbackMode() {
     db = null; fallback = true;
@@ -553,12 +555,33 @@
     window.scrollTo(0, 0);
   }
 
+  async function sendToSite(d) {
+    saving = true; sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...d, website: document.getElementById("inq-website").value })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok) { showDone(true, d); return; }
+      if (res.status === 400 || res.status === 429) { err.hidden = false; err.textContent = out.error || "Check the form and try again."; return; }
+      showDone(false, d);
+    } catch (x) {
+      // Offline or the API isn't deployed: fall back to copy-and-DM.
+      showDone(false, d);
+    } finally {
+      saving = false; sendBtn.disabled = false; sendBtn.textContent = "Send inquiry →";
+    }
+  }
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = collect();
     const bad = check(d);
     if (bad) { err.hidden = false; err.textContent = bad[1]; document.getElementById(bad[0]).focus(); return; }
     err.hidden = true;
+    if (!inClaude) { await sendToSite(d); return; }
     if (!db || !user) { showDone(false, d); return; }
     saving = true; sendBtn.disabled = true; sendBtn.textContent = "Sending…";
     try {
