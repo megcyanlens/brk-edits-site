@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Behind BRK &middot; Matt Bourke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+  /* Hero: name + trading-card portrait */
+  .flags { display: inline-flex; gap: 8px; margin-left: 4px; }
+  .flags span { padding: 4px 8px; border: 1px solid var(--line); font: 700 12px/1 var(--label); letter-spacing: .12em; color: var(--chalk); }
+  .hero h1 { font-size: clamp(76px, 12vw, 176px); }
+  .handle { display: inline-block; margin-top: 18px; font: 700 15px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .portrait { position: relative; justify-self: center; width: min(440px, 100%); transform: rotate(3deg); animation: flip .9s .15s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes flip { from { transform: rotate(0deg) translateY(40px); } }
+  .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid rgba(241,239,255,.18); box-shadow: 0 30px 60px rgba(0,0,0,.55); }
+  .portrait .foil { position: absolute; left: -14px; bottom: 28px; padding: 9px 13px; background: var(--accent); color: var(--turf); font: 900 22px/1 var(--display); text-transform: uppercase; transform: rotate(-3deg); }
+
+  /* Player profile */
+  .profile .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
+  .sheet { background: var(--turf-2); border: 1px solid var(--line); min-width: 0; }
+  .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .sheet header b { font: 900 24px/1 var(--display); text-transform: uppercase; }
+  .sheet dl { margin: 0; display: grid; grid-template-columns: auto 1fr; }
+  .sheet dt, .sheet dd { margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .sheet dt { font: 700 13px/1.6 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--haze); }
+  .sheet dd { font: 600 16px/1.5 var(--body); min-width: 0; }
+  .sheet dl > :nth-last-child(-n+2) { border-bottom: 0; }
+  .bio { min-width: 0; }
+  .bio h2 { margin: 16px 0 28px; }
+  .bio p { max-width: 60ch; color: var(--soft); font-size: 19px; }
+  .bio p + p { margin-top: 18px; }
+
+  /* Game film: photo strip */
+  .film { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: auto auto; gap: 14px; }
+  .film figure { position: relative; margin: 0; overflow: hidden; background: var(--turf-2); min-width: 0; }
+  .film img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .film figure:hover img { transform: scale(1.04); }
+  .film .lead { grid-row: span 2; }
+  .film .lead img { aspect-ratio: auto; }
+  .film .land img { aspect-ratio: 808 / 632; }
+  .film .span2 { grid-column: span 2; }
+  .film figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 9px; background: var(--turf); font: 700 12px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Season log: tournaments from the vlog series */
+  .log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .log li { display: grid; grid-template-columns: 90px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .log .ep { font: 700 14px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--haze); }
+  .log b { font: 900 clamp(26px, 3.6vw, 40px)/1 var(--display); text-transform: uppercase; min-width: 0; }
+  .log small { display: block; margin-top: 6px; font: 400 15px/1.4 var(--body); color: var(--haze); text-transform: none; }
+  .log .yr { font: 900 24px/1 var(--display); color: var(--accent); }
+
+  /* Channel: video cards */
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .video { position: relative; display: block; background: var(--turf-2); border: 1px solid var(--line); min-width: 0; transition: border-color .2s, transform .2s; }
+  .video:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .video .thumb { position: relative; overflow: hidden; }
+  .video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .video .thumb::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: rgba(11,10,31,.78); color: var(--spark); font-size: 18px; }
+  .video .meta { padding: 14px 16px 16px; }
+  .video b { display: block; font: 900 22px/1.05 var(--display); text-transform: uppercase; }
+  .video small { display: block; margin-top: 6px; font: 600 13px/1 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--haze); }
+
+  /* Partner with Matt */
+  .partner-zone { position: relative; overflow: hidden; border-top: 1px solid var(--line); }
+  .partner-zone > .wrap { position: relative; }
+  .sponsor-wall { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: auto auto; gap: 14px; }
+  .sponsor { position: relative; background: var(--turf-2); border: 1px solid var(--line); padding: 22px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; transition: border-color .2s; }
+  .sponsor:hover { border-color: var(--accent); }
+  .sponsor .tier { font: 700 12px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--spark); }
+  .sponsor b { display: block; margin-top: 10px; font: 900 clamp(32px, 3.6vw, 44px)/.95 var(--display); text-transform: uppercase; }
+  .sponsor p { margin-top: 8px; color: var(--haze); font-size: 15px; }
+  .sponsor.team { background: color-mix(in srgb, var(--accent) 12%, var(--turf-2)); }
+  .sponsor.feature { grid-row: span 2; padding: 0; overflow: hidden; justify-content: flex-start; }
+  .sponsor.feature img { width: 100%; flex: 1; min-height: 260px; object-fit: cover; object-position: center 25%; }
+  .sponsor.feature .sponsor-body { padding: 22px; }
+  .sponsor.feature b { font-size: clamp(44px, 5vw, 64px); }
+
+  .reach { margin-top: 14px; border: 1px solid var(--line); background: var(--turf-2); }
+  .reach-head { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .reach-head b { font: 900 24px/1 var(--display); text-transform: uppercase; }
+  .reach-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .reach-grid div { padding: 22px; border-left: 1px solid var(--line); min-width: 0; }
+  .reach-grid div:first-child { border-left: 0; }
+  .reach-grid strong { display: block; font: 900 64px/.9 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .reach-grid span { display: block; margin-top: 10px; color: var(--soft); font-size: 15px; }
+
+  .ways-title { margin: 64px 0 20px; font: 900 40px/1 var(--display); text-transform: uppercase; }
+  .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .ways div { border-top: 3px solid var(--spark); padding-top: 16px; min-width: 0; }
+  .ways b { display: block; font: 900 28px/1 var(--display); text-transform: uppercase; }
+  .ways span { display: block; margin-top: 8px; color: var(--soft); font-size: 15px; }
+
+  .partner-cta { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-top: 48px; padding: 26px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--turf)); }
+  .partner-cta p { font: 600 20px/1.4 var(--body); max-width: 48ch; }
+
+  /* Off the field */
+  .off { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 64px; }
+  .off a, .off div { display: block; background: var(--turf-2); border: 1px solid var(--line); padding: 22px; min-width: 0; }
+  .off a:hover { border-color: var(--accent); }
+  .off b { display: block; font: 900 26px/1 var(--display); text-transform: uppercase; }
+  .off span { display: block; margin-top: 8px; color: var(--soft); font-size: 15px; }
+
+  @media (max-width: 960px) {
+    .portrait { width: min(380px, 100%); }
+    .profile .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .film { grid-template-columns: 1fr 1fr; }
+    .film .lead { grid-row: auto; grid-column: span 2; }
+    .film .lead img { aspect-ratio: 4 / 5; }
+    .videos { grid-template-columns: repeat(2, 1fr); }
+    .off { grid-template-columns: repeat(2, 1fr); }
+    .sponsor-wall { grid-template-columns: 1fr 1fr; }
+    .sponsor.feature { grid-column: span 2; grid-row: auto; }
+    .sponsor.feature img { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+    .reach-grid, .ways { grid-template-columns: repeat(2, 1fr); }
+    .reach-grid div:nth-child(3) { border-left: 0; }
+    .reach-grid div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .film { grid-template-columns: 1fr; }
+    .film .lead, .film .span2 { grid-column: auto; }
+    .videos, .off, .ways { grid-template-columns: 1fr; }
+    .sponsor-wall { grid-template-columns: 1fr; }
+    .sponsor.feature { grid-column: auto; }
+    .sponsor { min-height: 0; }
+    .reach-grid strong { font-size: 48px; }
+    .log li { grid-template-columns: 1fr auto; gap: 6px 16px; }
+    .log .ep { grid-column: 1 / -1; }
+    .portrait .foil { left: -6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept"><div class="wrap"><span>Website concept &middot; Prepared for BRK. Edits</span><span>From @bourke20, YouTube &amp; Behance</span></div></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" class="mark" aria-label="BRK. Edits home">BRK<i>.</i></a>
+    <ul>
+      <li><a href="./#work">Design</a></li>
+      <li><a href="behind-brk.html" aria-current="page">Behind BRK</a></li>
+    </ul>
+    <a class="hire" href="./#inquire-design"><span class="hire-full">Start a project</span><span class="hire-short">Inquire</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="field"></div>
+  <div class="yards" aria-hidden="true"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="label">The designer behind BRK. <span class="flags"><span>WAL</span><span>IRL</span></span></span>
+      <h1><span>Matt</span><span class="ghost-type">Bourke</span><span class="first-down" aria-hidden="true"></span></h1>
+      <p class="lede">Flag footballer, YouTuber and sports designer. Matt plays the game every weekend and designs for it the rest of the week.</p>
+      <a class="handle" href="https://www.instagram.com/bourke20" target="_blank" rel="noopener">@bourke20 &nearr;</a>
+    </div>
+    <figure class="portrait" style="margin:0">
+      <img src="img/me/p-0614.jpg" alt="Matt Bourke NuOla athlete poster in a Cardiff Hurricanes jersey">
+      <figcaption class="foil">NuOla Athlete</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="profile">
+  <div class="wrap">
+    <div class="sheet">
+      <header><b>Player profile</b><span class="label">Scouting report</span></header>
+      <dl>
+        <dt>Name</dt><dd>Matt Bourke</dd>
+        <dt>Plays</dt><dd>American flag football</dd>
+        <dt>Club</dt><dd>Cardiff Hurricanes</dd>
+        <dt>Country</dt><dd>Ireland, called up to the Irish Wolfhounds national team</dd>
+        <dt>Home</dt><dd>South Wales</dd>
+        <dt>Day job</dt><dd>Designer at <a href="./" style="color:var(--accent)">BRK. Edits</a></dd>
+      </dl>
+    </div>
+    <div class="bio">
+      <span class="label">Who he is</span>
+      <h2>Designs from<br>the <em>field</em></h2>
+      <p>Matt Bourke is a flag footballer from South Wales. He plays for the Cardiff Hurricanes, has been called up to the Irish Wolfhounds, Ireland's national flag football team, and spends his weekends at tournaments across the UK and Europe.</p>
+      <p>He films those weekends for his YouTube channel, a running series of tournament vlogs from Pink Bowl to Copenhagen. When he is not playing, he is designing the graphics teams post about it, under the name BRK. Edits. He started out making content at Newport County AFC.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Game<br><em>Film</em></h2><p>On the field with the Hurricanes, at tournaments and in national team colours.</p></div>
+    <div class="film">
+      <figure class="lead"><img src="img/me/p-0927.jpg" alt="Matt Bourke walking onto the field in a tournament jersey" loading="lazy"><figcaption>Tournament day</figcaption></figure>
+      <figure><img src="img/me/p-1022.jpg" alt="Matt Bourke from behind in a number 13 Bourke jersey" loading="lazy"><figcaption>Bourke 13</figcaption></figure>
+      <figure><img src="img/me/p-0926.jpg" alt="Flag football play in progress at an outdoor tournament" loading="lazy"><figcaption>In play</figcaption></figure>
+      <figure class="land span2"><img src="img/call-up.png" alt="Irish Wolfhounds national team call-up graphic for Matt Bourke" loading="lazy"><figcaption>Ireland call-up</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Season<br><em>Log</em></h2><p>Every stop on the tournament vlog series, in order.</p></div>
+    <ol class="log">
+      <li><span class="ep">Vlog 1</span><b>Pink Bowl<small>The first tournament travel vlog</small></b><span class="yr">2025</span></li>
+      <li><span class="ep">Vlog 2</span><b>Flagging New Year<small>Starting the year on the field</small></b><span class="yr">2026</span></li>
+      <li><span class="ep">Vlog 3</span><b>His own tournament<small>Matt hosts an event of his own</small></b><span class="yr">2026</span></li>
+      <li><span class="ep">Vlog 4</span><b>Adria Bowl</b><span class="yr">2026</span></li>
+      <li><span class="ep">Vlog 5</span><b>King Bowl</b><span class="yr">2026</span></li>
+      <li><span class="ep">Vlog 6</span><b>Copenhagen Bowl</b><span class="yr">2026</span></li>
+      <li><span class="ep">Vlog 7</span><b>Big Bowl</b><span class="yr">2026</span></li>
+      <li><span class="ep">Special</span><b>Welshbowl<small>Two tournaments in one day</small></b><span class="yr">2026</span></li>
+      <li><span class="ep">FFTV 8</span><b>Flagapalooza III</b><span class="yr">2026</span></li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>On the<br><em>Channel</em></h2><a class="btn ghost" href="https://www.youtube.com/@BourkeBRK" target="_blank" rel="noopener">Subscribe on YouTube &nearr;</a></div>
+    <div class="videos">
+      <a class="video" href="https://www.youtube.com/watch?v=KxlqMXP80wc" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/KxlqMXP80wc.jpg" alt="" loading="lazy"></span><span class="meta"><b>Worst team at the tournament?!</b><small>Flagapalooza III &middot; FFTV #8</small></span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=Pb7HjEdDw4M" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/Pb7HjEdDw4M.jpg" alt="" loading="lazy"></span><span class="meta"><b>Bourke's big weekend</b><small>2 tournaments, 1 day &middot; Welshbowl</small></span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=fs54XKtxFOs" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/fs54XKtxFOs.jpg" alt="" loading="lazy"></span><span class="meta"><b>Big Bowl 2026</b><small>Tournament vlogs #7</small></span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=KMSGPml32H0" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/KMSGPml32H0.jpg" alt="" loading="lazy"></span><span class="meta"><b>Copenhagen Bowl 2026</b><small>Tournament vlogs #6</small></span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=PQzfkgOfO4E" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/PQzfkgOfO4E.jpg" alt="" loading="lazy"></span><span class="meta"><b>I hosted my own tournament!</b><small>Tournament travel vlog #3</small></span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=ZJFBATffIkI" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/ZJFBATffIkI.jpg" alt="" loading="lazy"></span><span class="meta"><b>Played in (and won?!) two tournaments</b><small>In one day</small></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="partner" class="partner-zone">
+  <div class="field"></div>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="label">Sponsors &amp; partners</span><h2 style="margin-top:16px">Partner<br>with <em>Matt</em></h2></div>
+      <p>An athlete who plays the tournaments, films them and designs the graphics himself. Partners get on the kit, in the vlogs and in the feed, all made in-house.</p>
+    </div>
+
+    <div class="sponsor-wall">
+      <article class="sponsor feature">
+        <img src="img/me/p-0927.jpg" alt="Matt Bourke on the field wearing a NuOla-made jersey" loading="lazy">
+        <div class="sponsor-body">
+          <span class="tier">Kit partner</span>
+          <b>NuOla</b>
+          <p>The UK custom American sports brand. Matt plays in NuOla kit and is one of their NuAthletes.</p>
+        </div>
+      </article>
+      <article class="sponsor"><span class="tier">Partner</span><b>Celsius UK</b><p>Energy drink brand Matt reps on @bourke20.</p></article>
+      <article class="sponsor"><span class="tier">Partner</span><b>BootBuddy</b><p>Brand partner Matt reps on @bourke20.</p></article>
+      <article class="sponsor team"><span class="tier">Club</span><b>Cardiff Hurricanes</b><p>His club side in Wales.</p></article>
+      <article class="sponsor team"><span class="tier">National team</span><b>Irish Wolfhounds</b><p>Ireland's national flag football team.</p></article>
+    </div>
+
+    <div class="reach">
+      <div class="reach-head"><b>Reach</b><span class="label">Public counts, October 2026</span></div>
+      <div class="reach-grid">
+        <div><strong>2.2K</strong><span>Instagram followers on @bourke20</span></div>
+        <div><strong>37</strong><span>YouTube videos, mostly tournament vlogs</span></div>
+        <div><strong>9</strong><span>Tournaments vlogged across the UK and Europe</span></div>
+        <div><strong>1</strong><span>Tournament he hosts himself</span></div>
+      </div>
+    </div>
+
+    <h3 class="ways-title">Ways to partner</h3>
+    <div class="ways">
+      <div><b>On the kit</b><span>Your logo on game-day kit and warm-ups, seen in every photo, clip and vlog from the tournament.</span></div>
+      <div><b>In the vlogs</b><span>A featured spot or segment in the tournament vlog series on YouTube.</span></div>
+      <div><b>In the feed</b><span>Announcement graphics and Reels designed by BRK. Edits, so the content matches your brand.</span></div>
+      <div><b>At the event</b><span>Presence at the tournaments Matt hosts and runs, from banners to prizes.</span></div>
+    </div>
+
+    <div class="partner-cta">
+      <p>Have a product, team or event that fits? Send the details and Matt will come back with ideas.</p>
+      <a href="./#inquire-partner" class="btn solid">Start a partnership &rarr;</a>
+    </div>
+
+    <div class="off">
+      <a href="./"><b>Designer</b><span>Runs BRK. Edits, the studio behind the work.</span></a>
+      <a href="https://www.youtube.com/@BourkeBRK" target="_blank" rel="noopener"><b>YouTuber</b><span>Flag football tournament vlogs.</span></a>
+      <div><b>Streamer</b><span>Live on Twitch between games.</span></div>
+      <div><b>Organiser</b><span>Hosts and runs his own tournaments.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="field"></div>
+  <div class="wrap">
+    <span class="label live">On every channel</span>
+    <h2 style="margin-top:18px">Follow<br><em>along</em></h2>
+    <p class="lede">Tournament vlogs, game-day clips and the graphics behind them.</p>
+    <div class="links">
+      <a href="https://www.instagram.com/bourke20" target="_blank" rel="noopener"><span><b>Instagram</b><small>@bourke20</small></span><span class="arrow">&nearr;</span></a>
+      <a href="https://www.youtube.com/@BourkeBRK" target="_blank" rel="noopener"><span><b>YouTube</b><small>@BourkeBRK</small></span><span class="arrow">&nearr;</span></a>
+      <a href="https://www.tiktok.com/@bourkebrk" target="_blank" rel="noopener"><span><b>TikTok</b><small>@bourkebrk</small></span><span class="arrow">&nearr;</span></a>
+      <a href="https://linktr.ee/bourkebrk" target="_blank" rel="noopener"><span><b>All links</b><small>linktr.ee/bourkebrk</small></span><span class="arrow">&nearr;</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Matt Bourke &middot; BRK. Edits</span><a href="./">&larr; Back to the studio</a></div>
+</footer>
+
+</body>
+</html>

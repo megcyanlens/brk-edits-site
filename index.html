@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRK. Edits</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Hero stack of real work */
+  .stack { position: relative; aspect-ratio: 1 / 1; max-width: 100%; }
+  .stack figure { position: absolute; margin: 0; width: 72%; border: 1px solid rgba(241,239,255,.15); box-shadow: 0 30px 60px rgba(0,0,0,.55); overflow: hidden; transform: rotate(var(--r)); animation: deal .9s cubic-bezier(.2,.7,.2,1) both; }
+  .stack figure img { width: 100%; aspect-ratio: 808 / 632; object-fit: cover; }
+  .stack .s1 { left: 0; top: 4%; --r: -7deg; animation-delay: .1s; }
+  .stack .s2 { right: 0; top: 26%; --r: 5deg; animation-delay: .25s; }
+  .stack .s3 { left: 12%; bottom: 0; --r: -2deg; animation-delay: .4s; z-index: 2; }
+  @keyframes deal { from { transform: translateY(40px) rotate(0deg); } }
+  .stack figcaption { position: absolute; left: 10px; bottom: 10px; padding: 6px 9px; background: var(--turf); font: 700 12px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Playbook: services */
+  .playbook { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .play-card { position: relative; background: var(--turf-2); border: 1px solid var(--line); padding: 26px 22px 24px; min-width: 0; overflow: hidden; }
+  .play-card svg { width: 100%; height: 70px; margin-bottom: 18px; }
+  .play-card svg * { fill: none; stroke: var(--haze); stroke-width: 2; }
+  .play-card svg .run { stroke: var(--spark); stroke-width: 2.5; }
+  .play-card svg circle.o { fill: var(--turf-2); }
+  .play-card h3 { font: 900 30px/1 var(--display); text-transform: uppercase; }
+  .play-card p { margin-top: 10px; color: var(--soft); font-size: 16px; }
+  .play-card ul { margin: 16px 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+  .play-card li { font: 600 14px/1.3 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--haze); }
+
+  /* Highlight reel: bento grid */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button { font: 700 14px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; padding: 11px 15px; background: transparent; color: var(--haze); border: 1px solid var(--line); cursor: pointer; transition: all .2s; }
+  .filters button:hover { color: var(--chalk); border-color: var(--haze); }
+  .filters button[aria-pressed="true"] { background: var(--chalk); color: var(--turf); border-color: var(--chalk); }
+  .filters sup { font-size: 10px; margin-left: 3px; opacity: .7; }
+  .reel { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .tile { grid-column: span 4; position: relative; margin: 0; padding: 0; border: 0; background: var(--turf-2); color: inherit; text-align: left; cursor: zoom-in; overflow: hidden; outline-offset: 4px; min-width: 0; font: inherit; }
+  .tile.big { grid-column: span 8; grid-row: span 2; }
+  .tile.wide { grid-column: span 6; }
+  .tile img { width: 100%; height: 100%; aspect-ratio: 808 / 632; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover img { transform: scale(1.04); }
+  .tile .tag { position: absolute; top: 12px; left: 12px; padding: 6px 9px; background: var(--turf); font: 700 12px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; }
+  .tile .num { position: absolute; top: 8px; right: 12px; font: 900 40px/1 var(--display); text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 16px; background: linear-gradient(transparent, rgba(10,8,30,.94)); }
+  .tile .ttl { display: block; font: 900 24px/1 var(--display); text-transform: uppercase; }
+  .tile.big .ttl { font-size: 38px; }
+  .tile .sub { display: block; margin-top: 6px; font: 500 13px/1.3 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--haze); }
+  .tile::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--spark); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+  .tile:hover::after, .tile:focus-visible::after { transform: scaleX(1); }
+  .reel.filtered .tile { grid-column: span 4; grid-row: auto; }
+  .reel.filtered .tile .ttl { font-size: 24px; }
+
+  /* Designer teaser */
+  .teaser { border-top: 1px solid var(--line); }
+  .teaser a { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding-block: 44px; }
+  .teaser b { font: 900 clamp(40px, 6vw, 72px)/.9 var(--display); text-transform: uppercase; }
+  .teaser b em { font-style: normal; color: var(--accent); }
+  .teaser .arrow { font: 900 64px/1 var(--display); color: var(--accent); transition: transform .25s; }
+  .teaser a:hover .arrow { transform: translateX(10px); }
+
+  /* Lightbox */
+  dialog { padding: 0; border: 0; background: transparent; max-width: min(1100px, 94vw); width: 100%; color: var(--chalk); }
+  dialog::backdrop { background: rgba(8,6,24,.9); backdrop-filter: blur(6px); }
+  .lb { background: var(--turf-2); border: 1px solid var(--line); }
+  .lb img { width: 100%; max-height: 72vh; object-fit: contain; background: #000; }
+  .lb-bar { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; padding: 18px 20px; }
+  .lb-bar h3 { font: 900 30px/1 var(--display); text-transform: uppercase; }
+  .lb-bar p { margin-top: 6px; }
+  .lb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lb-actions button, .lb-actions a { font: 700 14px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; padding: 12px 15px; border: 1px solid var(--line); background: transparent; color: var(--chalk); cursor: pointer; }
+  .lb-actions a { background: var(--accent); color: var(--turf); border-color: var(--accent); }
+  .lb-actions button:hover { border-color: var(--chalk); }
+
+  @media (max-width: 960px) {
+    .stack { max-width: 520px; width: 100%; }
+    .playbook { grid-template-columns: repeat(2, 1fr); }
+    .tile, .tile.wide, .reel.filtered .tile { grid-column: span 6; }
+    .tile.big { grid-column: span 12; grid-row: auto; }
+  }
+  @media (max-width: 640px) {
+    .playbook { grid-template-columns: 1fr; }
+    .tile, .tile.wide, .tile.big, .reel.filtered .tile { grid-column: span 12; }
+    .tile.big .ttl { font-size: 30px; }
+  }
+
+  /* Inquiry view: a team sheet to fill in */
+  .inq { position: relative; overflow: hidden; }
+  .inq > .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: start; padding-block: 64px 104px; }
+  .inq-intro { min-width: 0; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 92px); }
+  .inq-intro h1 { margin: 18px 0 22px; font: 900 clamp(64px, 9vw, 128px)/.84 var(--display); text-transform: uppercase; }
+  .inq-intro h1 em { font-style: normal; color: var(--accent); }
+  .steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .steps b { font: 900 30px/1 var(--display); color: var(--spark); }
+  .steps strong { display: block; font: 700 15px/1.2 var(--label); letter-spacing: .12em; text-transform: uppercase; }
+  .steps span { display: block; margin-top: 4px; font-size: 15px; color: var(--haze); }
+  .back { display: inline-flex; gap: 8px; margin-bottom: 18px; font: 700 14px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--haze); }
+  .back:hover { color: var(--chalk); }
+
+  .sheet-form { background: var(--turf-2); border: 1px solid var(--line); min-width: 0; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  .tabs a { display: block; padding: 16px 22px; font: 900 24px/1 var(--display); text-transform: uppercase; color: var(--haze); border-bottom: 3px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s, background .2s; }
+  .tabs a + a { border-left: 1px solid var(--line); }
+  .tabs a small { display: block; margin-top: 6px; font: 600 12px/1.2 var(--label); letter-spacing: .12em; color: var(--haze); }
+  .tabs a:hover { color: var(--chalk); }
+  .tabs a[aria-selected="true"] { color: var(--chalk); border-bottom-color: var(--spark); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .panel { display: grid; gap: 22px; }
+  .panel[hidden] { display: none; }
+  .sheet-form header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .sheet-form header b { font: 900 24px/1 var(--display); text-transform: uppercase; }
+  #inq-form { display: grid; gap: 22px; padding: 24px 22px 26px; }
+  #inq-form[hidden] { display: none; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field-set { display: grid; gap: 8px; min-width: 0; border: 0; margin: 0; padding: 0; }
+  .field-set > label, .field-set > legend { font: 700 13px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--haze); padding: 0; }
+  .field-set > legend { margin-bottom: 10px; }
+  .req { color: var(--spark); }
+  .inq input[type=text], .inq input[type=email], .inq select, .inq textarea {
+    width: 100%; min-width: 0; padding: 13px 14px; background: var(--turf); color: var(--chalk); border: 1px solid var(--line); border-radius: 0;
+    font: 500 16px/1.4 var(--body); transition: border-color .2s, box-shadow .2s;
+  }
+  .inq input::placeholder, .inq textarea::placeholder { color: var(--haze); opacity: .8; }
+  .inq input:focus, .inq select:focus, .inq textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .inq textarea { min-height: 140px; resize: vertical; }
+  .inq select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--haze) 50%), linear-gradient(135deg, var(--haze) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+  .chips span { display: block; padding: 10px 14px; border: 1px solid var(--line); font: 700 14px/1 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--haze); transition: all .15s; }
+  .chips label:hover span { color: var(--chalk); border-color: var(--haze); }
+  .chips input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--turf); }
+  .chips input:focus-visible + span { outline: 3px solid var(--spark); outline-offset: 2px; }
+  .submit-row { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; padding-top: 6px; }
+  .submit-row small { color: var(--haze); font-size: 14px; max-width: 40ch; }
+  .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
+  .err { color: #ff9db0; font-size: 15px; }
+  .notice { margin: 20px 22px 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--spark); background: var(--turf); font-size: 15px; color: var(--soft); }
+  .done { padding: 40px 26px 44px; }
+  .done h2 { font-size: clamp(48px, 7vw, 84px); }
+  .done p { margin-top: 16px; color: var(--soft); max-width: 46ch; }
+  .done pre { margin: 22px 0 0; padding: 16px; background: var(--turf); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; font: 500 14px/1.6 var(--body); color: var(--soft); }
+
+  @media (max-width: 960px) {
+    .inq > .wrap { grid-template-columns: 1fr; gap: 36px; padding-block: 48px 80px; }
+    .inq-intro { position: static; }
+  }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="concept"><div class="wrap"><span>Website concept &middot; Prepared for BRK. Edits</span><span>Work shown from behance.net/Bourke</span></div></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" class="mark" aria-label="BRK. Edits home">BRK<i>.</i></a>
+    <ul>
+      <li><a href="#work">Design</a></li>
+      <li><a href="behind-brk.html">Behind BRK</a></li>
+    </ul>
+    <a class="hire" href="#inquire-design"><span class="hire-full">Start a project</span><span class="hire-short">Inquire</span></a>
+  </div>
+</nav>
+
+<main id="studio">
+<header class="hero" id="top">
+  <div class="field"></div>
+  <div class="yards" aria-hidden="true"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="label live">Taking new projects</span>
+      <h1><span>BRK.</span><span class="ghost-type">Edits</span><span class="first-down" aria-hidden="true"></span></h1>
+      <p class="lede">A sports design studio from South Wales. Club rebrands, matchday graphics, kits and partnership drops for teams that want to look the part.</p>
+      <div class="actions">
+        <a href="#work" class="btn solid">Watch the reel &darr;</a>
+        <a href="#inquire-design" class="btn ghost">Start a project</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <figure class="s1"><img src="img/welshbowl.jpg" alt=""><figcaption>Welshbowl</figcaption></figure>
+      <figure class="s2"><img src="img/oakley-dukes.png" alt=""><figcaption>Oakley &times; Dukes</figcaption></figure>
+      <figure class="s3"><img src="img/hurricanes-rebrand.png" alt=""><figcaption>Hurricanes 2026</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<div class="scoreboard">
+  <div class="wrap">
+    <div class="stat"><span class="label">Studio</span><b>South <em>Wales</em></b></div>
+    <div class="stat"><span class="label">Sports</span><b>Flag, NFL &amp; Football</b></div>
+    <div class="stat"><span class="label">Track record</span><b>Newport County AFC</b></div>
+    <div class="stat"><span class="label">Kit bag</span><b>PS &middot; AI &middot; Premiere</b></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Highlight<br><em>Reel</em></h2>
+      <div class="filters" role="group" aria-label="Filter projects" id="filters">
+        <button type="button" data-f="all" aria-pressed="true">All<sup>11</sup></button>
+        <button type="button" data-f="brand" aria-pressed="false">Branding &amp; Kit</button>
+        <button type="button" data-f="match" aria-pressed="false">Matchday &amp; Players</button>
+        <button type="button" data-f="campaign" aria-pressed="false">Campaigns</button>
+      </div>
+    </div>
+    <div class="reel" id="reel"></div>
+  </div>
+</section>
+
+<div class="roster-strip" aria-label="Clubs and brands">
+  <div class="track">
+    <span>Cardiff Hurricanes</span><span>The Dukes</span><span>Flag Football Wales</span><span>Newport County AFC</span><span>Oakley</span><span>Chicago Bears Flag</span>
+    <span aria-hidden="true">Cardiff Hurricanes</span><span aria-hidden="true">The Dukes</span><span aria-hidden="true">Flag Football Wales</span><span aria-hidden="true">Newport County AFC</span><span aria-hidden="true">Oakley</span><span aria-hidden="true">Chicago Bears Flag</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>The<br><em>Playbook</em></h2>
+      <p>Four plays for clubs, tournaments and brands. Pick one, or run all four across a season.</p>
+    </div>
+    <div class="playbook">
+      <article class="play-card">
+        <svg viewBox="0 0 200 70" aria-hidden="true"><circle class="o" cx="30" cy="50" r="7"/><circle class="o" cx="100" cy="50" r="7"/><circle class="o" cx="170" cy="50" r="7"/><path class="run" d="M30 43 V14 H120"/><path class="run" d="M114 8 L122 14 L114 20"/></svg>
+        <h3>Identity</h3>
+        <p>New-season rebrands and tournament identities built to work on a shirt, a feed and a banner.</p>
+        <ul><li>Club rebrands</li><li>Tournament branding</li><li>Kit design</li></ul>
+      </article>
+      <article class="play-card">
+        <svg viewBox="0 0 200 70" aria-hidden="true"><circle class="o" cx="40" cy="50" r="7"/><circle class="o" cx="100" cy="50" r="7"/><circle class="o" cx="160" cy="50" r="7"/><path class="run" d="M100 43 C100 20 140 10 175 12"/><path class="run" d="M168 6 L176 12 L168 18"/></svg>
+        <h3>Matchday</h3>
+        <p>Fixture, lineup, score and player graphics ready to post before the whistle and after it.</p>
+        <ul><li>Matchday posters</li><li>Player graphics</li><li>Squad announcements</li></ul>
+      </article>
+      <article class="play-card">
+        <svg viewBox="0 0 200 70" aria-hidden="true"><circle class="o" cx="30" cy="50" r="7"/><circle class="o" cx="100" cy="50" r="7"/><circle class="o" cx="170" cy="50" r="7"/><path class="run" d="M170 43 V30 L80 14"/><path class="run" d="M88 8 L79 14 L87 21"/></svg>
+        <h3>Campaigns</h3>
+        <p>Launch artwork for partnerships, watch parties, camps and end-of-season awards.</p>
+        <ul><li>Partner announcements</li><li>Event artwork</li><li>Annual awards</li></ul>
+      </article>
+      <article class="play-card">
+        <svg viewBox="0 0 200 70" aria-hidden="true"><circle class="o" cx="40" cy="50" r="7"/><circle class="o" cx="100" cy="50" r="7"/><circle class="o" cx="160" cy="50" r="7"/><path class="run" d="M40 43 L60 20 L80 40 L100 14 L120 34 L150 12 L180 12"/><path class="run" d="M173 6 L181 12 L173 18"/></svg>
+        <h3>Motion</h3>
+        <p>Highlight edits and short social video cut in Premiere, sized for every platform.</p>
+        <ul><li>Highlight reels</li><li>Reels &amp; TikToks</li><li>Promo edits</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="teaser">
+  <div class="wrap">
+    <a href="behind-brk.html"><b>Meet the designer<br>who <em>plays the game</em></b><span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
+
+<section id="contact" class="contact">
+  <div class="field"></div>
+  <div class="wrap">
+    <span class="label live">Taking new projects</span>
+    <h2 style="margin-top:18px">Let's<br><em>kick off</em></h2>
+    <p class="lede">Need a rebrand for the new season, a matchday template, or launch artwork for a partner? Tell us what you need and we'll come back with a plan and a quote.</p>
+    <div class="actions"><a href="#inquire-design" class="btn solid">Send an inquiry &rarr;</a></div>
+    <div class="links">
+      <a href="https://www.behance.net/Bourke" target="_blank" rel="noopener"><span><b>Behance</b><small>Full portfolio &amp; hire</small></span><span class="arrow">&nearr;</span></a>
+      <a href="https://www.instagram.com/bourke_edits" target="_blank" rel="noopener"><span><b>Instagram</b><small>@bourke_edits</small></span><span class="arrow">&nearr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<main id="inquire" class="inq" hidden>
+  <div class="field"></div>
+  <div class="wrap">
+    <div class="inq-intro">
+      <a class="back" href="#top">&larr; Back to the studio</a>
+      <div><span class="label live">Inquiries open</span></div>
+      <h1 id="inq-title">Start a<br><em>project</em></h1>
+      <p class="lede" id="inq-lede">Tell us about the team, the job and the deadline. You'll get a reply with a plan and a quote.</p>
+      <ol class="steps">
+        <li><b>1</b><div><strong>Send the brief</strong><span>Two minutes. Only the starred fields are required.</span></div></li>
+        <li><b>2</b><div><strong>Get a plan</strong><span id="inq-step2">A reply with ideas, a timeline and a price.</span></div></li>
+        <li><b>3</b><div><strong>Kick off</strong><span id="inq-step3">Drafts land in your inbox, ready for matchday.</span></div></li>
+      </ol>
+    </div>
+
+    <div class="sheet-form">
+      <div class="tabs" role="tablist" aria-label="Inquiry type">
+        <a role="tab" id="tab-design" href="#inquire-design" aria-controls="inq-form" aria-selected="true">Design work<small>Graphics, kits, video</small></a>
+        <a role="tab" id="tab-partner" href="#inquire-partner" aria-controls="inq-form" aria-selected="false">Partnership<small>Sponsor or work with Matt</small></a>
+      </div>
+      <p class="notice" id="inq-notice" hidden></p>
+      <form id="inq-form" novalidate>
+        <div class="row">
+          <div class="field-set"><label for="inq-name">Your name <span class="req">*</span></label><input type="text" id="inq-name" name="name" autocomplete="name" required maxlength="120"></div>
+          <div class="field-set"><label for="inq-email">Email <span class="req">*</span></label><input type="email" id="inq-email" name="email" autocomplete="email" required maxlength="200" placeholder="you@club.com"></div>
+        </div>
+        <div class="field-set"><label for="inq-org" id="inq-org-label">Team, club or brand</label><input type="text" id="inq-org" name="org" maxlength="160" placeholder="e.g. your club or company"></div>
+
+        <div class="panel" data-kind="design">
+          <fieldset class="field-set">
+            <legend>What do you need? <span class="req">*</span></legend>
+            <div class="chips">
+              <label><input type="checkbox" name="type" value="Rebrand or identity" id="inq-t1"><span>Rebrand / identity</span></label>
+              <label><input type="checkbox" name="type" value="Matchday graphics"><span>Matchday graphics</span></label>
+              <label><input type="checkbox" name="type" value="Kit design"><span>Kit design</span></label>
+              <label><input type="checkbox" name="type" value="Campaign or event artwork"><span>Campaign / event</span></label>
+              <label><input type="checkbox" name="type" value="Video edit"><span>Video edit</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div class="field-set"><label for="inq-budget">Budget</label>
+              <select id="inq-budget" name="budget"><option value="">Choose one</option><option>Under &pound;250</option><option>&pound;250 &ndash; &pound;750</option><option>&pound;750 &ndash; &pound;2,000</option><option>&pound;2,000+</option><option>Not sure yet</option></select></div>
+            <div class="field-set"><label for="inq-when">When do you need it?</label>
+              <select id="inq-when" name="when"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>Before next season</option><option>Flexible</option></select></div>
+          </div>
+        </div>
+
+        <div class="panel" data-kind="partner" hidden>
+          <fieldset class="field-set">
+            <legend>How would you like to partner? <span class="req">*</span></legend>
+            <div class="chips">
+              <label><input type="checkbox" name="ptype" value="On the kit" id="inq-p1"><span>On the kit</span></label>
+              <label><input type="checkbox" name="ptype" value="In the vlogs"><span>In the vlogs</span></label>
+              <label><input type="checkbox" name="ptype" value="In the feed"><span>In the feed</span></label>
+              <label><input type="checkbox" name="ptype" value="At an event"><span>At an event</span></label>
+              <label><input type="checkbox" name="ptype" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <div class="field-set"><label for="inq-offer">What are you offering?</label>
+              <select id="inq-offer" name="offer"><option value="">Choose one</option><option>Product or kit</option><option>Paid partnership</option><option>Product plus paid</option><option>Let's talk</option></select></div>
+            <div class="field-set"><label for="inq-season">For which season?</label>
+              <select id="inq-season" name="season"><option value="">Choose one</option><option>This season</option><option>Next season</option><option>A one-off event</option><option>Flexible</option></select></div>
+          </div>
+        </div>
+
+        <div class="field-set"><label for="inq-msg" id="inq-msg-label">Tell us about it <span class="req">*</span></label><textarea id="inq-msg" name="message" required maxlength="4000" placeholder="What's the project, who is it for, and anything we should see (links, colours, existing badge)?"></textarea></div>
+        <p class="err" id="inq-err" role="alert" hidden></p>
+        <div class="submit-row">
+          <small id="inq-hint">Sending again replaces your last inquiry of this type.</small>
+          <button type="submit" class="btn solid" id="inq-send">Send inquiry &rarr;</button>
+        </div>
+      </form>
+      <div class="done" id="inq-done" hidden>
+        <span class="label live" id="inq-done-label">Inquiry received</span>
+        <h2 style="margin-top:16px" id="inq-done-title">Kick-off<br><em>confirmed</em></h2>
+        <p id="inq-done-text">Thanks. Your inquiry is in and you'll hear back by email.</p>
+        <pre id="inq-copy-text" hidden></pre>
+        <div class="actions" id="inq-done-actions"><a class="btn ghost" href="#top">Back to the studio</a></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>BRK. Edits</span><span>South Wales &middot; Sports design studio</span></div>
+</footer>
+
+<dialog id="lightbox" aria-labelledby="lb-title">
+  <div class="lb">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-bar">
+      <div><h3 id="lb-title"></h3><p class="label" id="lb-meta"></p></div>
+      <div class="lb-actions">
+        <button type="button" id="lb-prev" aria-label="Previous project">&larr;</button>
+        <button type="button" id="lb-next" aria-label="Next project">&rarr;</button>
+        <a id="lb-link" href="https://www.behance.net/Bourke" target="_blank" rel="noopener">View on Behance &nearr;</a>
+        <button type="button" id="lb-close">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const G = "https://www.behance.net/gallery/";
+  const projects = [
+    { t: "Cardiff Hurricanes Rebrand 2026", c: "Cardiff Hurricanes", k: "Club rebrand", f: "brand", img: "hurricanes-rebrand.png", url: "241927241/Cardiff-Hurricanes-Sports-Rebrand-2026", size: "big" },
+    { t: "Welshbowl", c: "Flag Football Wales", k: "Tournament branding", f: "brand", img: "welshbowl.jpg", url: "242752923/Welshbowl-Flag-Football-Tournament-Branding" },
+    { t: "Oakley × The Dukes", c: "The Dukes", k: "Partnership announcement", f: "campaign", img: "oakley-dukes.png", url: "241928469/Oakley-X-Dukes-Partnership-Announcement" },
+    { t: "Super Bowl LX Watch Party", c: "NFL Official Watch Party, Cardiff", k: "Event artwork", f: "campaign", img: "superbowl-lx.jpg", url: "242752833/Super-Bowl-LX-NFL-Official-Watch-Party-Cardiff-Artwork", size: "wide" },
+    { t: "Wales Flag Football 2026", c: "Flag Football Wales", k: "Season campaign", f: "campaign", img: "wales-2026.png", url: "253849299/Flag-Football-Wales-American-Flag-Football-2026", size: "wide" },
+    { t: "Player Matchday Poster", c: "American flag football", k: "Matchday", f: "match", img: "matchday-poster.png", url: "242562817/American-Flag-Football-Player-Matchday-Poster" },
+    { t: "Bobby Kamwa", c: "Newport County · Cameroon", k: "Player graphic", f: "match", img: "bobby-kamwa.jpg", url: "238363405/Bobby-Kamwa-Player-Graphic-Newport-County-Cameroon" },
+    { t: "Hurricanes 2025 Away Kit", c: "Cardiff Hurricanes", k: "Kit design", f: "brand", img: "hurricanes-away-kit.jpeg", url: "229332121/Cardiff-Hurricanes-2025-Away-Kit" },
+    { t: "The Dukes Annual 2025", c: "The Dukes", k: "Annual awards", f: "campaign", img: "dukes-annual.png", url: "230086049/The-Dukes-Worldwide-Annual-2025" },
+    { t: "Speedster Title Race", c: "The Dukes", k: "Matchday poster", f: "match", img: "dukes-speedster.png", url: "220640085/The-Dukes-Speedster-Title-Race-Poster" },
+    { t: "Chicago Bears Flag Camp", c: "Chicago Bears flag football", k: "Camp posters", f: "campaign", img: "bears-camp.png", url: "230085813/Chicago-Bears-Flag-Football-Camp-Posters" }
+  ];
+
+  const reel = document.getElementById("reel");
+  reel.innerHTML = projects.map((p, i) => `
+    <button type="button" class="tile ${p.size || ""}" data-i="${i}" data-f="${p.f}" aria-label="Open ${p.t}">
+      <img src="img/${p.img}" alt="${p.t}, designed by BRK. Edits" loading="${i < 3 ? "eager" : "lazy"}">
+      <span class="tag">${p.k}</span>
+      <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+      <span class="cap"><span class="ttl">${p.t}</span><span class="sub">${p.c}</span></span>
+    </button>`).join("");
+
+  const tiles = [...reel.querySelectorAll(".tile")];
+  document.getElementById("filters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = b.dataset.f;
+    tiles.forEach(t => { t.hidden = f !== "all" && t.dataset.f !== f; });
+    // In a filtered view every tile is the same size so the grid fills evenly.
+    reel.classList.toggle("filtered", f !== "all");
+  });
+
+  const dlg = document.getElementById("lightbox");
+  let cur = 0;
+  const visible = () => tiles.filter(t => !t.hidden).map(t => +t.dataset.i);
+  function show(i) {
+    cur = i; const p = projects[i];
+    const img = document.getElementById("lb-img");
+    img.src = "img/" + p.img; img.alt = p.t;
+    document.getElementById("lb-title").textContent = p.t;
+    document.getElementById("lb-meta").textContent = p.k + " · " + p.c;
+    document.getElementById("lb-link").href = G + p.url;
+  }
+  function step(d) { const v = visible(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); }
+  reel.addEventListener("click", e => { const t = e.target.closest(".tile"); if (!t) return; show(+t.dataset.i); dlg.showModal(); });
+  document.getElementById("lb-close").onclick = () => dlg.close();
+  document.getElementById("lb-prev").onclick = () => step(-1);
+  document.getElementById("lb-next").onclick = () => step(1);
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+  // Inquiry view: #inquire-design or #inquire-partner (plain #inquire opens the design tab).
+  const studio = document.getElementById("studio");
+  const inquire = document.getElementById("inquire");
+  const COPY = {
+    design: { title: "Start a<br><em>project</em>", lede: "Tell us about the team, the job and the deadline. You'll get a reply with a plan and a quote.",
+      step2: "A reply with ideas, a timeline and a price.", step3: "Drafts land in your inbox, ready for matchday.",
+      org: "Team, club or brand", msg: "What's the project, who is it for, and anything we should see (links, colours, existing badge)?" },
+    partner: { title: "Partner with<br><em>Matt</em>", lede: "Brands, teams and tournaments: tell Matt what you have in mind and how you'd like to work together.",
+      step2: "Ideas for kit, vlog and feed placements.", step3: "Your brand on the field and in the content.",
+      org: "Brand, team or event", msg: "Who are you, what's the product or event, and what would a great partnership look like?" }
+  };
+  let kind = "design";
+  function setKind(k) {
+    kind = k;
+    document.querySelectorAll(".tabs a").forEach(t => t.setAttribute("aria-selected", t.id === "tab-" + k));
+    document.querySelectorAll(".panel").forEach(p => { p.hidden = p.dataset.kind !== k; });
+    const c = COPY[k];
+    document.getElementById("inq-title").innerHTML = c.title;
+    document.getElementById("inq-lede").textContent = c.lede;
+    document.getElementById("inq-step2").textContent = c.step2;
+    document.getElementById("inq-step3").textContent = c.step3;
+    document.getElementById("inq-org-label").textContent = c.org;
+    document.getElementById("inq-msg").placeholder = c.msg;
+    err.hidden = true;
+  }
+  function route() {
+    const h = location.hash.slice(1);
+    const onInquire = h === "inquire" || h === "inquire-design" || h === "inquire-partner";
+    inquire.hidden = !onInquire;
+    studio.hidden = onInquire;
+    if (onInquire) {
+      setKind(h === "inquire-partner" ? "partner" : "design");
+      form.hidden = false; document.getElementById("inq-done").hidden = true;
+      if (!saving) notice.hidden = !fallback;
+      window.scrollTo(0, 0);
+    } else if (h) {
+      document.getElementById(h)?.scrollIntoView();
+    }
+  }
+
+  const form = document.getElementById("inq-form");
+  const err = document.getElementById("inq-err");
+  const notice = document.getElementById("inq-notice");
+  const sendBtn = document.getElementById("inq-send");
+  let db = null, user = null, fallback = false, saving = false;
+
+  window.addEventListener("hashchange", route);
+  route();
+
+  // Saving needs a signed-in viewer inside Claude; everyone else gets a copy-and-DM fallback.
+  if (window.claude?.use) {
+    Promise.all([claude.use("db"), claude.use("user")]).then(([d, u]) => {
+      db = d; user = u;
+      if (!db || !user) fallbackMode();
+    }).catch(fallbackMode);
+  } else {
+    fallbackMode();
+  }
+  function fallbackMode() {
+    db = null; fallback = true;
+    notice.hidden = false;
+    notice.textContent = "Fill this in and we'll turn it into a message you can send as an Instagram DM.";
+    document.getElementById("inq-hint").textContent = "You'll get a ready-made message to copy.";
+    sendBtn.textContent = "Get my message →";
+  }
+
+  function collect() {
+    const f = new FormData(form);
+    const base = { kind, name: (f.get("name") || "").trim(), email: (f.get("email") || "").trim(), org: (f.get("org") || "").trim(), message: (f.get("message") || "").trim() };
+    return kind === "design"
+      ? { ...base, types: f.getAll("type"), budget: f.get("budget") || "", when: f.get("when") || "" }
+      : { ...base, types: f.getAll("ptype"), offer: f.get("offer") || "", season: f.get("season") || "" };
+  }
+  function check(d) {
+    if (!d.name) return ["inq-name", "Add your name."];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ["inq-email", "Add an email address we can reply to, like you@club.com."];
+    if (!d.types.length) return [kind === "design" ? "inq-t1" : "inq-p1", kind === "design" ? "Pick at least one thing you need." : "Pick at least one way to partner."];
+    if (!d.message) return ["inq-msg", "Add a few lines so we know what you have in mind."];
+    return null;
+  }
+  function asText(d) {
+    const lines = [d.kind === "design" ? "Hi BRK. Edits, I'd like to start a project." : "Hi Matt, I'd like to talk about a partnership.", "",
+      "Name: " + d.name + (d.org ? " (" + d.org + ")" : ""),
+      "Email: " + d.email,
+      (d.kind === "design" ? "Need: " : "Partnership: ") + d.types.join(", ")];
+    if (d.budget) lines.push("Budget: " + d.budget);
+    if (d.when) lines.push("Timing: " + d.when);
+    if (d.offer) lines.push("Offering: " + d.offer);
+    if (d.season) lines.push("Season: " + d.season);
+    lines.push("", d.message);
+    return lines.join("\n");
+  }
+  function showDone(saved, d) {
+    form.hidden = true; notice.hidden = true;
+    const done = document.getElementById("inq-done");
+    done.hidden = false;
+    const ig = d.kind === "design" ? "bourke_edits" : "bourke20";
+    if (saved) {
+      document.getElementById("inq-done-label").textContent = "Inquiry received";
+      document.getElementById("inq-done-title").innerHTML = "Kick-off<br><em>confirmed</em>";
+      document.getElementById("inq-done-text").textContent = "Thanks. Your inquiry is in and you'll hear back by email.";
+      document.getElementById("inq-copy-text").hidden = true;
+      document.getElementById("inq-done-actions").innerHTML = '<a class="btn ghost" href="#top">Back to the studio</a>';
+    } else {
+      document.getElementById("inq-done-label").textContent = "One more step";
+      document.getElementById("inq-done-title").innerHTML = "Copy &amp;<br><em>send</em>";
+      document.getElementById("inq-done-text").textContent = "Copy this message and send it as a DM to @" + ig + " on Instagram.";
+      const pre = document.getElementById("inq-copy-text");
+      pre.hidden = false; pre.textContent = asText(d);
+      document.getElementById("inq-done-actions").innerHTML = '<button type="button" class="btn solid" id="inq-copy">Copy message</button><a class="btn ghost" href="https://www.instagram.com/' + ig + '" target="_blank" rel="noopener">Open Instagram &nearr;</a>';
+      document.getElementById("inq-copy").addEventListener("click", e => {
+        const b = e.currentTarget;
+        const select = () => { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Selected: press Ctrl+C"; };
+        try { navigator.clipboard.writeText(pre.textContent).then(() => { b.textContent = "Copied"; }, select); } catch { select(); }
+      });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = collect();
+    const bad = check(d);
+    if (bad) { err.hidden = false; err.textContent = bad[1]; document.getElementById(bad[0]).focus(); return; }
+    err.hidden = true;
+    if (!db || !user) { showDone(false, d); return; }
+    saving = true; sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+    try {
+      // One document per viewer, holding their latest design and partnership inquiry.
+      const ref = db.doc("inquiries/" + await user.id());
+      const entry = { [d.kind]: { ...d, submittedAt: new Date().toISOString() }, updatedAt: new Date().toISOString() };
+      const snap = await ref.get();
+      await (snap.exists ? ref.update(entry) : ref.set(entry));
+      showDone(true, d);
+    } catch (x) {
+      // A refused write (for example a view-only viewer) falls back to copy-and-DM.
+      showDone(false, d);
+    } finally {
+      saving = false; sendBtn.disabled = false; sendBtn.textContent = "Send inquiry →";
+    }
+  });
+</script>
+</body>
+</html>
