@@ -27,10 +27,6 @@ p { margin: 0; }
 .label { font: 700 13px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--haze); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* Concept strip */
-.concept { background: var(--accent); color: var(--turf); font: 700 13px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; }
-.concept .wrap { padding-block: 9px; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
-
 /* Nav */
 nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--turf) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
