@@ -1,6 +1,6 @@
 # BRK. Edits
 
-Concept website for BRK. Edits, a South Wales sports design studio, with a "Behind BRK" page on designer and flag footballer Matt Bourke.
+Website for BRK. Edits, a South Wales sports design studio, with a "Behind BRK" page on designer and flag footballer Matt Bourke.
 
 Plain static HTML and CSS, no build step.
 
