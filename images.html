@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>BRK. Site images</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .admin { padding-block: 48px 96px; }
+  .admin h1 { font: 900 clamp(56px, 9vw, 112px)/.86 var(--display); text-transform: uppercase; margin: 14px 0 0; }
+  .admin h1 em { font-style: normal; color: var(--accent); }
+  .intro { margin-top: 18px; max-width: 62ch; color: var(--soft); }
+
+  .gate { max-width: 440px; margin-top: 36px; background: var(--turf-2); border: 1px solid var(--line); padding: 24px; display: grid; gap: 14px; }
+  .gate label { font: 700 13px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--haze); }
+  .gate input { width: 100%; padding: 13px 14px; background: var(--turf); color: var(--chalk); border: 1px solid var(--line); border-radius: 0; font: 500 16px/1.4 var(--body); }
+  .gate input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .msg { font-size: 15px; color: #ff9db0; }
+  .msg.ok { color: var(--soft); }
+  .tool { font: 700 14px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; padding: 11px 15px; background: transparent; color: var(--haze); border: 1px solid var(--line); cursor: pointer; }
+  .tool:hover { color: var(--chalk); border-color: var(--haze); }
+  .owner-links { display: flex; gap: 6px; align-items: center; }
+
+  .group { margin-top: 44px; }
+  .group h2 { font: 900 34px/1 var(--display); text-transform: uppercase; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .slot { background: var(--turf-2); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+  .slot.custom { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .frame { position: relative; background: #000; overflow: hidden; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame .tag { position: absolute; top: 10px; left: 10px; font: 700 12px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; padding: 6px 9px; background: var(--turf); color: var(--haze); border: 1px solid var(--line); }
+  .slot.custom .tag { color: var(--turf); background: var(--accent); border-color: var(--accent); }
+  .slot.pending .tag { color: var(--turf); background: var(--spark); border-color: var(--spark); }
+  .info { padding: 16px 16px 18px; display: grid; gap: 12px; align-content: start; }
+  .info b { font: 900 24px/1 var(--display); text-transform: uppercase; }
+  .info small { display: block; margin-top: 6px; color: var(--haze); font-size: 14px; line-height: 1.4; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .actions button, .actions label { font: 700 13px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; padding: 10px 12px; background: transparent; color: var(--chalk); border: 1px solid var(--line); cursor: pointer; }
+  .actions button:hover, .actions label:hover { border-color: var(--haze); }
+  .actions .primary { background: var(--accent); color: var(--turf); border-color: var(--accent); }
+  .actions .danger { color: #ff9db0; border-color: #6b2a45; }
+  .actions button:disabled { opacity: .6; cursor: progress; }
+  .actions input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .actions label:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .note { font-size: 14px; color: var(--soft); }
+  .note.err { color: #ff9db0; }
+  @media (max-width: 480px) { .owner-links .tool { padding: 10px 9px; font-size: 12px; white-space: nowrap; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="./" class="mark" aria-label="BRK. Edits home">BRK<i>.</i></a>
+    <ul>
+      <li><a href="./#work">Design</a></li>
+      <li><a href="behind-brk.html">Behind BRK</a></li>
+    </ul>
+    <div class="owner-links"><a class="tool" href="inbox.html">Inbox</a><button type="button" class="tool" id="signout" hidden>Sign out</button></div>
+  </div>
+</nav>
+
+<main class="admin">
+  <div class="wrap">
+    <span class="label">Private</span>
+    <h1>Site<br><em>images</em></h1>
+    <p class="intro">Pick any image on the site and swap in a new one from your phone or computer. Large photos are resized for you. Each preview is cropped the way the site shows it, and changes go live within about a minute.</p>
+
+    <form class="gate" id="gate">
+      <label for="pw">Password (same as the inbox)</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <button type="submit" class="btn solid">Open &rarr;</button>
+      <p class="msg" id="gate-msg" role="alert" hidden></p>
+    </form>
+
+    <p class="msg" id="view-msg" role="alert" hidden></p>
+    <div id="view" hidden></div>
+  </div>
+</main>
+
+<script>
+  const KEY = "brk-inbox-pw";  // shared with the inbox, so one sign-in covers both pages
+  const store = {
+    get() { try { return sessionStorage.getItem(KEY) || ""; } catch { return ""; } },
+    set(v) { try { sessionStorage.setItem(KEY, v); } catch {} },
+    clear() { try { sessionStorage.removeItem(KEY); } catch {} }
+  };
+  const $ = id => document.getElementById(id);
+  let password = store.get();
+  let slots = [];
+  const pending = {};  // slot id -> { type, data, url, bytes }
+
+  const MAX_SIDE = 2000;           // longest edge after resizing
+  const TARGET = 1.8 * 1024 * 1024; // aim to stay under this many bytes
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function show(el, text, ok) { el.hidden = !text; el.textContent = text || ""; el.classList.toggle("ok", !!ok); }
+  const fmtDate = iso => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+  async function api(method, opts = {}) {
+    const res = await fetch("/api/images" + (opts.query || ""), {
+      method,
+      headers: Object.assign({ Authorization: "Bearer " + password }, opts.body ? { "Content-Type": "application/json" } : {}),
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || (res.status === 413 ? "That image is too large. Try a smaller one." : "Something went wrong (" + res.status + ").")), { status: res.status });
+    return data;
+  }
+
+  async function load() {
+    show($("view-msg"), "Loading…", true);
+    try {
+      const data = await api("GET");
+      slots = data.slots || [];
+      $("gate").hidden = true; $("view").hidden = false; $("signout").hidden = false;
+      store.set(password);
+      show($("view-msg"), "");
+      render();
+    } catch (err) {
+      show($("view-msg"), "");
+      if (err.status === 401) { store.clear(); password = ""; $("view").hidden = true; $("gate").hidden = false; $("signout").hidden = true; }
+      show($("gate-msg"), err.message);
+    }
+  }
+
+  function card(s) {
+    const p = pending[s.id];
+    const src = p ? p.url : s.custom ? "/api/img?s=" + s.id + "&v=" + encodeURIComponent(s.custom.updatedAt) : "/" + s.file;
+    const state = p ? "pending" : s.custom ? "custom" : "";
+    const tag = p ? "Preview, not saved" : s.custom ? "Your image" : "Original";
+    const status = p ? "Looks right? Save it to put it on the site."
+      : s.custom ? "Updated " + esc(fmtDate(s.custom.updatedAt)) : "";
+    let actions;
+    if (p) {
+      actions = '<button type="button" class="primary" data-act="save">Save to site</button><button type="button" data-act="cancel">Cancel</button>';
+    } else {
+      actions = '<label>Replace image<input type="file" accept="image/*" data-act="pick"></label>' +
+        (s.custom ? '<button type="button" data-act="ask-restore">Restore original</button>' : "");
+    }
+    return '<article class="slot ' + state + '" data-id="' + esc(s.id) + '">' +
+      '<div class="frame" style="aspect-ratio:' + esc(s.shape) + '"><img src="' + esc(src) + '" alt="" loading="lazy"><span class="tag">' + tag + "</span></div>" +
+      '<div class="info"><div><b>' + esc(s.label) + "</b><small>" + esc(s.where) + "</small></div>" +
+      '<div class="actions">' + actions + "</div>" +
+      '<p class="note" data-note' + (status ? "" : " hidden") + ">" + status + "</p></div></article>";
+  }
+
+  function render() {
+    const pages = [...new Set(slots.map(s => s.page))];
+    $("view").innerHTML = pages.map(pg =>
+      '<section class="group"><h2>' + esc(pg) + ' page</h2><div class="grid">' +
+      slots.filter(s => s.page === pg).map(card).join("") + "</div></section>").join("");
+  }
+  function rerender(id) {
+    const el = document.querySelector('.slot[data-id="' + id + '"]');
+    if (el) el.outerHTML = card(slots.find(s => s.id === id));
+  }
+  function note(id, text, err) {
+    const el = document.querySelector('.slot[data-id="' + id + '"] [data-note]');
+    if (!el) return;
+    el.hidden = !text; el.textContent = text || ""; el.classList.toggle("err", !!err);
+  }
+
+  // Resizes and re-encodes on this device. That keeps uploads small and drops
+  // hidden photo data such as GPS location.
+  function loadImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("This browser can't open that file. Try saving it as a JPEG or PNG first.")); };
+      img.src = url;
+    });
+  }
+  const toBlob = (canvas, type, q) => new Promise(r => canvas.toBlob(r, type, q));
+
+  async function prepare(file) {
+    const img = await loadImage(file);
+    let scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const keepPng = file.type === "image/png";
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext("2d");
+      if (!keepPng) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      let blob = keepPng ? await toBlob(canvas, "image/png") : null;
+      if (!blob || blob.size > TARGET) blob = await toBlob(canvas, "image/jpeg", 0.86);
+      if (blob && blob.size <= TARGET) return blob;
+      scale *= 0.75;
+    }
+    throw new Error("That image is too large even after resizing. Try a smaller one.");
+  }
+  const toBase64 = blob => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1]);
+    r.onerror = () => reject(new Error("Couldn't read that file."));
+    r.readAsDataURL(blob);
+  });
+
+  $("view").addEventListener("change", async e => {
+    const input = e.target.closest('input[data-act="pick"]'); if (!input || !input.files[0]) return;
+    const id = input.closest(".slot").dataset.id;
+    note(id, "Preparing image…");
+    try {
+      const blob = await prepare(input.files[0]);
+      pending[id] = { type: blob.type, data: await toBase64(blob), url: URL.createObjectURL(blob) };
+      rerender(id);
+    } catch (err) { note(id, err.message, true); input.value = ""; }
+  });
+
+  $("view").addEventListener("click", async e => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    const id = btn.closest(".slot").dataset.id;
+    const s = slots.find(x => x.id === id);
+    const act = btn.dataset.act;
+    if (act === "cancel") {
+      URL.revokeObjectURL(pending[id].url); delete pending[id]; rerender(id);
+    } else if (act === "save") {
+      const p = pending[id];
+      btn.disabled = true; btn.textContent = "Saving…";
+      try {
+        const r = await api("POST", { body: { slot: id, type: p.type, data: p.data } });
+        s.custom = { type: p.type, updatedAt: r.updatedAt };
+        URL.revokeObjectURL(p.url); delete pending[id];
+        rerender(id);
+        note(id, "Saved. It will show on the site within about a minute.");
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "Save to site";
+        note(id, err.status === 401 ? "Your session ended. Sign in again." : err.message, true);
+        if (err.status === 401) { store.clear(); setTimeout(() => location.reload(), 1500); }
+      }
+    } else if (act === "ask-restore") {
+      btn.closest(".actions").innerHTML = '<span class="note">Put the original back?</span><button type="button" class="danger" data-act="restore">Restore</button><button type="button" data-act="keep">Keep mine</button>';
+    } else if (act === "keep") {
+      rerender(id);
+    } else if (act === "restore") {
+      btn.disabled = true; btn.textContent = "Restoring…";
+      try {
+        await api("DELETE", { query: "?slot=" + encodeURIComponent(id) });
+        s.custom = null; rerender(id);
+        note(id, "Original restored. The site updates within about a minute.");
+      } catch (err) { rerender(id); note(id, err.message, true); }
+    }
+  });
+
+  $("gate").addEventListener("submit", e => {
+    e.preventDefault();
+    password = $("pw").value;
+    show($("gate-msg"), "");
+    load();
+  });
+  $("signout").addEventListener("click", () => { store.clear(); location.reload(); });
+
+  if (password) load();
+</script>
+</body>
+</html>

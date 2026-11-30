@@ -8,6 +8,7 @@ Plain static HTML and CSS, no build step.
 - `behind-brk.html`: Matt's player profile, tournament log, YouTube and partnerships
 - `style.css`: shared theme
 - `inbox.html`: private inquiry inbox
+- `images.html`: private page for swapping site images without touching code
 - `api/`: Vercel functions for saving and reading inquiries
 - `img/`: project covers (Behance), personal photos (Instagram) and YouTube thumbnails
 
@@ -23,3 +24,7 @@ Environment variables in Vercel:
 - `INBOX_PASSWORD`: the password for the inbox page
 
 If the API can't be reached, the form falls back to a message the visitor can copy into an Instagram DM.
+
+## Site images
+
+Matt can replace any work cover or photo at `/images.html` (same password as the inbox). Uploads are resized in the browser, stored in the same Upstash Redis database, and served by `api/img.js`. The pages load images as `api/img?s=<slot>`; when no upload exists for a slot, that redirects to the original file in `img/`, and "Restore original" deletes the upload. Slots are listed in `api/_slots.js`, so add an entry there when a new image goes on the site. New uploads show on the site within about a minute (CDN cache).

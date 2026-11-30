@@ -181,9 +181,9 @@
       </div>
     </div>
     <div class="stack" aria-hidden="true">
-      <figure class="s1"><img src="img/welshbowl.jpg" alt=""><figcaption>Welshbowl</figcaption></figure>
-      <figure class="s2"><img src="img/oakley-dukes.png" alt=""><figcaption>Oakley &times; Dukes</figcaption></figure>
-      <figure class="s3"><img src="img/hurricanes-rebrand.png" alt=""><figcaption>Hurricanes 2026</figcaption></figure>
+      <figure class="s1"><img src="api/img?s=welshbowl" alt=""><figcaption>Welshbowl</figcaption></figure>
+      <figure class="s2"><img src="api/img?s=oakley-dukes" alt=""><figcaption>Oakley &times; Dukes</figcaption></figure>
+      <figure class="s3"><img src="api/img?s=hurricanes-rebrand" alt=""><figcaption>Hurricanes 2026</figcaption></figure>
     </div>
   </div>
 </header>
@@ -383,23 +383,23 @@
 <script>
   const G = "https://www.behance.net/gallery/";
   const projects = [
-    { t: "Cardiff Hurricanes Rebrand 2026", c: "Cardiff Hurricanes", k: "Club rebrand", f: "brand", img: "hurricanes-rebrand.png", url: "241927241/Cardiff-Hurricanes-Sports-Rebrand-2026", size: "big" },
-    { t: "Welshbowl", c: "Flag Football Wales", k: "Tournament branding", f: "brand", img: "welshbowl.jpg", url: "242752923/Welshbowl-Flag-Football-Tournament-Branding" },
-    { t: "Oakley × The Dukes", c: "The Dukes", k: "Partnership announcement", f: "campaign", img: "oakley-dukes.png", url: "241928469/Oakley-X-Dukes-Partnership-Announcement" },
-    { t: "Super Bowl LX Watch Party", c: "NFL Official Watch Party, Cardiff", k: "Event artwork", f: "campaign", img: "superbowl-lx.jpg", url: "242752833/Super-Bowl-LX-NFL-Official-Watch-Party-Cardiff-Artwork", size: "wide" },
-    { t: "Wales Flag Football 2026", c: "Flag Football Wales", k: "Season campaign", f: "campaign", img: "wales-2026.png", url: "253849299/Flag-Football-Wales-American-Flag-Football-2026", size: "wide" },
-    { t: "Player Matchday Poster", c: "American flag football", k: "Matchday", f: "match", img: "matchday-poster.png", url: "242562817/American-Flag-Football-Player-Matchday-Poster" },
-    { t: "Bobby Kamwa", c: "Newport County · Cameroon", k: "Player graphic", f: "match", img: "bobby-kamwa.jpg", url: "238363405/Bobby-Kamwa-Player-Graphic-Newport-County-Cameroon" },
-    { t: "Hurricanes 2025 Away Kit", c: "Cardiff Hurricanes", k: "Kit design", f: "brand", img: "hurricanes-away-kit.jpeg", url: "229332121/Cardiff-Hurricanes-2025-Away-Kit" },
-    { t: "The Dukes Annual 2025", c: "The Dukes", k: "Annual awards", f: "campaign", img: "dukes-annual.png", url: "230086049/The-Dukes-Worldwide-Annual-2025" },
-    { t: "Speedster Title Race", c: "The Dukes", k: "Matchday poster", f: "match", img: "dukes-speedster.png", url: "220640085/The-Dukes-Speedster-Title-Race-Poster" },
-    { t: "Chicago Bears Flag Camp", c: "Chicago Bears flag football", k: "Camp posters", f: "campaign", img: "bears-camp.png", url: "230085813/Chicago-Bears-Flag-Football-Camp-Posters" }
+    { t: "Cardiff Hurricanes Rebrand 2026", c: "Cardiff Hurricanes", k: "Club rebrand", f: "brand", img: "hurricanes-rebrand", url: "241927241/Cardiff-Hurricanes-Sports-Rebrand-2026", size: "big" },
+    { t: "Welshbowl", c: "Flag Football Wales", k: "Tournament branding", f: "brand", img: "welshbowl", url: "242752923/Welshbowl-Flag-Football-Tournament-Branding" },
+    { t: "Oakley × The Dukes", c: "The Dukes", k: "Partnership announcement", f: "campaign", img: "oakley-dukes", url: "241928469/Oakley-X-Dukes-Partnership-Announcement" },
+    { t: "Super Bowl LX Watch Party", c: "NFL Official Watch Party, Cardiff", k: "Event artwork", f: "campaign", img: "superbowl-lx", url: "242752833/Super-Bowl-LX-NFL-Official-Watch-Party-Cardiff-Artwork", size: "wide" },
+    { t: "Wales Flag Football 2026", c: "Flag Football Wales", k: "Season campaign", f: "campaign", img: "wales-2026", url: "253849299/Flag-Football-Wales-American-Flag-Football-2026", size: "wide" },
+    { t: "Player Matchday Poster", c: "American flag football", k: "Matchday", f: "match", img: "matchday-poster", url: "242562817/American-Flag-Football-Player-Matchday-Poster" },
+    { t: "Bobby Kamwa", c: "Newport County · Cameroon", k: "Player graphic", f: "match", img: "bobby-kamwa", url: "238363405/Bobby-Kamwa-Player-Graphic-Newport-County-Cameroon" },
+    { t: "Hurricanes 2025 Away Kit", c: "Cardiff Hurricanes", k: "Kit design", f: "brand", img: "hurricanes-away-kit", url: "229332121/Cardiff-Hurricanes-2025-Away-Kit" },
+    { t: "The Dukes Annual 2025", c: "The Dukes", k: "Annual awards", f: "campaign", img: "dukes-annual", url: "230086049/The-Dukes-Worldwide-Annual-2025" },
+    { t: "Speedster Title Race", c: "The Dukes", k: "Matchday poster", f: "match", img: "dukes-speedster", url: "220640085/The-Dukes-Speedster-Title-Race-Poster" },
+    { t: "Chicago Bears Flag Camp", c: "Chicago Bears flag football", k: "Camp posters", f: "campaign", img: "bears-camp", url: "230085813/Chicago-Bears-Flag-Football-Camp-Posters" }
   ];
 
   const reel = document.getElementById("reel");
   reel.innerHTML = projects.map((p, i) => `
     <button type="button" class="tile ${p.size || ""}" data-i="${i}" data-f="${p.f}" aria-label="Open ${p.t}">
-      <img src="img/${p.img}" alt="${p.t}, designed by BRK. Edits" loading="${i < 3 ? "eager" : "lazy"}">
+      <img src="api/img?s=${p.img}" alt="${p.t}, designed by BRK. Edits" loading="${i < 3 ? "eager" : "lazy"}">
       <span class="tag">${p.k}</span>
       <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       <span class="cap"><span class="ttl">${p.t}</span><span class="sub">${p.c}</span></span>
@@ -421,7 +421,7 @@
   function show(i) {
     cur = i; const p = projects[i];
     const img = document.getElementById("lb-img");
-    img.src = "img/" + p.img; img.alt = p.t;
+    img.src = "api/img?s=" + p.img; img.alt = p.t;
     document.getElementById("lb-title").textContent = p.t;
     document.getElementById("lb-meta").textContent = p.k + " · " + p.c;
     document.getElementById("lb-link").href = G + p.url;

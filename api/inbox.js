@@ -1,18 +1,8 @@
 // /api/inbox: the owner's view of saved inquiries, behind INBOX_PASSWORD.
 //   GET              -> newest 500 inquiries
 //   DELETE ?id=<id>  -> removes one inquiry
-const crypto = require("crypto");
 const { configured, pipeline, ITEMS, INDEX } = require("./_redis");
-
-function authorised(req) {
-  const expected = process.env.INBOX_PASSWORD || "";
-  const given = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-  if (!expected || !given) return false;
-  // Compare fixed-length hashes so the check takes the same time whatever was typed.
-  const a = crypto.createHash("sha256").update(given).digest();
-  const b = crypto.createHash("sha256").update(expected).digest();
-  return crypto.timingSafeEqual(a, b);
-}
+const { authorised } = require("./_auth");
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
