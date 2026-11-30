@@ -1,12 +1,12 @@
 /* Layout: a gridiron broadcast. Yard-line heroes, scoreboard strips, bento highlight reel, roster cards. */
 :root {
-  --turf: #0b0a1f;        /* page ground, deep indigo night stadium */
-  --turf-2: #15123a;      /* raised panels */
-  --chalk: #f1efff;       /* text, field paint */
-  --soft: #cfcaf0;        /* running text */
-  --haze: #9690c4;        /* secondary text */
-  --line: #2a2560;        /* rules, borders */
-  --accent: #8f7bff;      /* electric violet: headings, buttons, links */
+  --turf: #060b19;        /* page ground, deep navy night stadium */
+  --turf-2: #0d1730;      /* raised panels */
+  --chalk: #eef3ff;       /* text, field paint */
+  --soft: #c6d2ea;        /* running text */
+  --haze: #8b9cc0;        /* secondary text */
+  --line: #1d2c4f;        /* rules, borders */
+  --accent: #7fa8ff;      /* electric steel blue: headings, buttons, links */
   --spark: #3fe0ff;       /* floodlight cyan highlight: the yard line, live dots, hover lines */
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body: "Barlow", "Segoe UI", system-ui, sans-serif;
@@ -44,11 +44,11 @@ nav ul a { white-space: nowrap; }
 /* Field backdrop */
 .field { position: absolute; inset: 0; pointer-events: none;
   background:
-    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(241,239,255,.06) calc(10% - 1px) 10%),
-    radial-gradient(ellipse 80% 60% at 70% 30%, rgba(110,70,235,.38), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(238,243,255,.06) calc(10% - 1px) 10%),
+    radial-gradient(ellipse 80% 60% at 70% 30%, rgba(30,70,170,.38), transparent 70%),
     radial-gradient(ellipse 50% 50% at 10% 100%, rgba(63,224,255,.12), transparent 70%);
 }
-.yards { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: space-around; font: 900 34px/1 var(--display); color: rgba(241,239,255,.07); pointer-events: none; }
+.yards { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; justify-content: space-around; font: 900 34px/1 var(--display); color: rgba(238,243,255,.07); pointer-events: none; }
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero > .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-block: 72px 96px; }
 .hero-copy { min-width: 0; }
